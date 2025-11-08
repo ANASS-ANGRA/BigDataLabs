@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  hadoop-master:
+    image: yassern1/hadoop-spark-jupyter:1.0.3
+    container_name: hadoop-master
+    hostname: hadoop-master
+    restart: unless-stopped
+    ports:
+      - "9870:9870"     # HDFS Web UI
+      - "8088:8088"     # YARN ResourceManager UI
+      - "7077:7077"     # Spark Master
+      - "19888:19888"   # Job History
+      - "8080:8080"     # Spark Web UI
+      - "9000:9000"     # HDFS NameNode
+    volumes:
+      - "C:\\Users\\mangr\\Documents\\hadoop_project:/shared_volume"
+    networks:
+      - hadoop
+
+  hadoop-slave1:
+    image: yassern1/hadoop-spark-jupyter:1.0.3
+    container_name: hadoop-slave1
+    hostname: hadoop-slave1
+    restart: unless-stopped
+    ports:
+      - "8040:8042"     # NodeManager slave1
+    networks:
+      - hadoop
+
+  hadoop-slave2:
+    image: yassern1/hadoop-spark-jupyter:1.0.3
+    container_name: hadoop-slave2
+    hostname: hadoop-slave2
+    restart: unless-stopped
+    ports:
+      - "8041:8042"     # NodeManager slave2
+    networks:
+      - hadoop
+
+networks:
+  hadoop:
+    driver: bridge
